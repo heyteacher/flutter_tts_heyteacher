@@ -1,5 +1,13 @@
 # ChangeLog
 
+## 4.2.6
+
+### Build
+
+- migrated to Built-in Kotlin (AGP 9+ compatibility)
+- renamed fork to `flutter_tts_heyteacher` in order to be publish in pub.dev
+- bump `lints` dependency and corrected warning `invalid_runtime_check_with_js_interop_types`
+
 ## 4.2.5
 
 ### Fixes

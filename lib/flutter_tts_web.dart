@@ -28,8 +28,11 @@ class FlutterTtsPlugin {
   bool get isContinued => ttsState == TtsState.continued;
 
   static void registerWith(Registrar registrar) {
-    channel =
-        MethodChannel(platformChannel, const StandardMethodCodec(), registrar);
+    channel = MethodChannel(
+      platformChannel,
+      const StandardMethodCodec(),
+      registrar,
+    );
     final instance = FlutterTtsPlugin();
     channel.setMethodCallHandler(instance.handleMethodCall);
   }
@@ -101,10 +104,10 @@ class FlutterTtsPlugin {
     }.toJS;
 
     utterance.onBoundary = (JSObject event) {
-      int charIndex = event['charIndex'] as int;
-      String name = event['name'] as String;
+      int charIndex = (event['charIndex'] as JSNumber).toDartInt;
+      String name = (event['name'] as JSString).toDart;
       if (name == 'sentence') return;
-      String text = utterance['text'] as String;
+      String text = (utterance['text'] as JSString).toDart;
       int endIndex = charIndex;
       while (endIndex < text.length &&
           !RegExp(r'[\s,.!?]').hasMatch(text[endIndex])) {
@@ -115,7 +118,7 @@ class FlutterTtsPlugin {
         'text': text,
         'start': charIndex,
         'end': endIndex,
-        'word': word
+        'word': word,
       };
       channel.invokeMethod("speak.onProgress", progressArgs);
     }.toJS;
@@ -152,8 +155,9 @@ class FlutterTtsPlugin {
       case 'getVoices':
         return getVoices();
       case 'setVoice':
-        final tmpVoiceMap =
-            Map<String, String>.from(call.arguments as LinkedHashMap);
+        final tmpVoiceMap = Map<String, String>.from(
+          call.arguments as LinkedHashMap,
+        );
         return _setVoice(tmpVoiceMap);
       case 'setSpeechRate':
         final rate = call.arguments as double;
@@ -172,9 +176,11 @@ class FlutterTtsPlugin {
         return _isLanguageAvailable(lang);
       default:
         throw PlatformException(
-            code: 'Unimplemented',
-            details: "The flutter_tts plugin for web doesn't implement "
-                "the method '${call.method}'");
+          code: 'Unimplemented',
+          details:
+              "The flutter_tts plugin for web doesn't implement "
+              "the method '${call.method}'",
+        );
     }
   }
 

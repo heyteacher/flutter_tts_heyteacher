@@ -1,6 +1,9 @@
 # Text To Speech
 
-[![pub package](https://img.shields.io/pub/v/flutter_tts.svg?style=for-the-badge&colorB=green)](https://pub.dartlang.org/packages/flutter_tts)
+> [!NOTE]
+> This is a fork of [dlutton/flutter_tts](https://github.com/dlutton/flutter_tts) that migrate to Built-in Kotlin (AGP 9+ compatibility)
+
+[![pub package](https://img.shields.io/pub/v/flutter_tts.svg?style=for-the-badge&colorB=green)](https://pub.dartlang.org/packages/flutter_tts_heyteacher)
 
 A flutter text to speech plugin (Swift,Kotlin)
 
@@ -46,13 +49,13 @@ A flutter text to speech plugin (Swift,Kotlin)
 OSX version: 10.15
 ```
 
-[Example App](https://github.com/dlutton/flutter_tts/tree/macOS_app) from the macOS_app branch
+[Example App](https://github.com/heyteacher/flutter_tss_heyteachern/tree/macOS_app) from the macOS_app branch
 
 ## Web
 
 [Website](https://dlutton.github.io/flutter_tts) from the example directory.
 
-**Progress updates on Web**
+### Progress updates on Web
 
 Progress updates are only supported for native speech synsthesis. Use the default engine to ensure support for progress updates. [Chromium#41195426](https://issues.chromium.org/issues/41195426#comment8)
 
@@ -64,19 +67,20 @@ Change the minimum Android sdk version to 21 (or higher) in your `android/app/bu
 minSdkVersion 21
 ```
 
-**Update the Kotlin Gradle Plugin Version**
+### Update the Kotlin Gradle Plugin Version
 
 Change the verision of the Kotlin Gradle plugin to `1.9.10`. <br>
 If your project was created with a version of Flutter before 3.19, go to the `android/build.gradle` file and update the `ext.kotlin_version`:
+
 ```groovy
 ext.kotlin_version = '1.9.10'
 ```
 
 Otherwise go to `android/settings.gradle` and update the verion of the plugin `org.jetbrains.kotlin.android`:
+
 ```groovy
 id "org.jetbrains.kotlin.android" version "1.9.10" apply false
 ```
-
 
 Apps targeting Android 11 that use text-to-speech should
 declare [`TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE`](https://developer.android.com/reference/android/speech/tts/TextToSpeech.Engine#INTENT_ACTION_TTS_SERVICE)
@@ -102,11 +106,11 @@ await flutterTts.pause()
 
 There's a known issue with integrating plugins that use Swift into a Flutter project created with the Objective-C template. [Flutter#16049](https://github.com/flutter/flutter/issues/16049)
 
-[Example](https://github.com/dlutton/flutter_tts/blob/master/example/lib/main.dart)
+[Example](https://github.com/heyteacher/flutter_tss_heyteachern/blob/master/example/lib/main.dart)
 
 To use this plugin :
 
-- add the dependency to your [pubspec.yaml](https://github.com/dlutton/flutter_tts/blob/master/example/pubspec.yaml) file.
+- add the dependency to your [pubspec.yaml](https://github.com/heyteacher/flutter_tss_heyteacher/blob/master/example/pubspec.yaml) file.
 
 ```yaml
   dependencies:
