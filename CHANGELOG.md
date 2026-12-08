@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 4.2.7
+
+### Refactor
+
+- upgrade flutter to `3.50.2` and migrate to standalone `material_ui` package
+
 ## 4.2.6
 
 ### Build
