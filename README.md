@@ -1,9 +1,12 @@
 # Text To Speech
 
 > [!NOTE]
-> This is a fork of [dlutton/flutter_tts](https://github.com/dlutton/flutter_tts) that migrate to Built-in Kotlin (AGP 9+ compatibility)
+> Forked from [dlutton/flutter_tts](https://github.com/dlutton/flutter_tts)
+>
+> - migrated to Built-in Kotlin (AGP 9+ compatibility)
+> - upgraded flutter to `3.50.2` and migrate to standalone `material_ui` package
 
-[![pub package](https://img.shields.io/pub/v/flutter_tts.svg?style=for-the-badge&colorB=green)](https://pub.dartlang.org/packages/flutter_tts_heyteacher)
+[![pub package](https://img.shields.io/pub/v/flutter_tts_heyteacher.svg?style=for-the-badge&colorB=green)](https://pub.dartlang.org/packages/flutter_tts_heyteacher)
 
 A flutter text to speech plugin (Swift,Kotlin)
 
