@@ -1,6 +1,6 @@
 name: flutter_tts_heyteacher
-description: A flutter plugin for Text to Speech.  This plugin is supported on iOS, macOS, Android, Web, & Windows.
-version: 4.2.7
+description: A flutter plugin for Text to Speech. This plugin is supported on iOS, macOS, Android, Web, & Windows. Forked from https://github.com/dlutton/flutter_tts
+version: 4.2.8
 homepage: https://github.com/heyteacher/flutter_tts_heyteacher
 
 repository: https://github.com/heyteacher/flutter_tts_heyteacher

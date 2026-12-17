@@ -1,17 +1,25 @@
 # ChangeLog
 
+## 4.2.8
+
+### Refactors
+
+- regenerated `example` for `android` and `web` platform with flutter `3.50.3`
+- get the platform in execution with `defaultTargetPlatform` instead of `Platform` from package `dart:io`
+  fixing `Package not compatible with platform Web` and `Package not compatible with runtime wasm`
+
 ## 4.2.7
 
-### Refactor
+### Refactors
 
-- upgrade flutter to `3.50.2` and migrate to standalone `material_ui` package
+- upgraded flutter to `3.50.2` and migrate to standalone `material_ui` package
 
 ## 4.2.6
 
-### Build
+### Builds
 
 - migrated to Built-in Kotlin (AGP 9+ compatibility)
-- renamed fork to `flutter_tts_heyteacher` in order to be publish in pub.dev
+- renamed fork to `flutter_tts_heyteacher` in order to be publish in `pub.dev`
 - bump `lints` dependency and corrected warning `invalid_runtime_check_with_js_interop_types`
 
 ## 4.2.5

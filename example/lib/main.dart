@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io' show Platform;
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,10 +45,12 @@ class MyAppState extends State<MyApp> {
   bool get isPaused => ttsState == TtsState.paused;
   bool get isContinued => ttsState == TtsState.continued;
 
-  bool get isAndroid => !kIsWeb && Platform.isAndroid;
-  bool get isIOS => !kIsWeb && Platform.isIOS;
-  bool get isMacOS => !kIsWeb && Platform.isMacOS;
-  bool get isWindows => !kIsWeb && Platform.isWindows;
+  bool get isAndroid =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  bool get isIOS => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+  bool get isMacOS => !kIsWeb && defaultTargetPlatform == TargetPlatform.macOS;
+  bool get isWindows =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.windows;
   bool get isWeb => kIsWeb;
 
   @override

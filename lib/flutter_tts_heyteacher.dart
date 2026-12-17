@@ -1,12 +1,11 @@
 import 'dart:async';
-import 'dart:io' show Platform;
 
 import 'package:flutter/services.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 
 typedef ErrorHandler = void Function(dynamic message);
-typedef ProgressHandler = void Function(
-    String text, int start, int end, String word);
+typedef ProgressHandler =
+    void Function(String text, int start, int end, String word);
 
 const String iosAudioCategoryOptionsKey = 'iosAudioCategoryOptionsKey';
 const String iosAudioCategoryKey = 'iosAudioCategoryKey';
@@ -352,7 +351,7 @@ class FlutterTts {
 
   /// [Future] which invokes the platform specific method for speaking
   Future<dynamic> speak(String text, {bool focus = false}) async {
-    if (!kIsWeb && Platform.isAndroid) {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       return await _channel.invokeMethod('speak', <String, dynamic>{
         "text": text,
         "focus": focus,
@@ -373,13 +372,15 @@ class FlutterTts {
 
   /// [Future] which invokes the platform specific method for synthesizeToFile
   /// ***Android and iOS supported only***
-  Future<dynamic> synthesizeToFile(String text, String fileName,
-          [bool isFullPath = false]) async =>
-      _channel.invokeMethod('synthesizeToFile', <String, dynamic>{
-        "text": text,
-        "fileName": fileName,
-        "isFullPath": isFullPath,
-      });
+  Future<dynamic> synthesizeToFile(
+    String text,
+    String fileName, [
+    bool isFullPath = false,
+  ]) async => _channel.invokeMethod('synthesizeToFile', <String, dynamic>{
+    "text": text,
+    "fileName": fileName,
+    "isFullPath": isFullPath,
+  });
 
   /// [Future] which invokes the platform specific method for setLanguage
   Future<dynamic> setLanguage(String language) async =>
@@ -408,10 +409,11 @@ class FlutterTts {
 
   /// [Future] which invokes the platform specific method for setting audio category
   /// ***Ios supported only***
-  Future<dynamic> setIosAudioCategory(IosTextToSpeechAudioCategory category,
-      List<IosTextToSpeechAudioCategoryOptions> options,
-      [IosTextToSpeechAudioMode mode =
-          IosTextToSpeechAudioMode.defaultMode]) async {
+  Future<dynamic> setIosAudioCategory(
+    IosTextToSpeechAudioCategory category,
+    List<IosTextToSpeechAudioCategoryOptions> options, [
+    IosTextToSpeechAudioMode mode = IosTextToSpeechAudioMode.defaultMode,
+  ]) async {
     const categoryToString = <IosTextToSpeechAudioCategory, String>{
       IosTextToSpeechAudioCategory.ambientSolo: iosAudioCategoryAmbientSolo,
       IosTextToSpeechAudioCategory.ambient: iosAudioCategoryAmbient,
@@ -446,18 +448,20 @@ class FlutterTts {
       IosTextToSpeechAudioMode.voiceChat: iosAudioModeVoiceChat,
       IosTextToSpeechAudioMode.voicePrompt: iosAudioModeVoicePrompt,
     };
-    if (!Platform.isIOS) return;
+    if (defaultTargetPlatform != TargetPlatform.iOS) return;
     try {
       return await _channel
           .invokeMethod<dynamic>('setIosAudioCategory', <String, dynamic>{
-        iosAudioCategoryKey: categoryToString[category],
-        iosAudioCategoryOptionsKey:
-            options.map((o) => optionsToString[o]).toList(),
-        iosAudioModeKey: modeToString[mode],
-      });
+            iosAudioCategoryKey: categoryToString[category],
+            iosAudioCategoryOptionsKey: options
+                .map((o) => optionsToString[o])
+                .toList(),
+            iosAudioModeKey: modeToString[mode],
+          });
     } on PlatformException catch (e) {
       print(
-          'setIosAudioCategory error, category: $category, mode: $mode, error: ${e.message}');
+        'setIosAudioCategory error, category: $category, mode: $mode, error: ${e.message}',
+      );
     }
   }
 
@@ -543,14 +547,16 @@ class FlutterTts {
       await _channel.invokeMethod('areLanguagesInstalled', languages);
 
   Future<SpeechRateValidRange> get getSpeechRateValidRange async {
-    final validRange = await _channel.invokeMethod('getSpeechRateValidRange')
-        as Map<dynamic, dynamic>;
+    final validRange =
+        await _channel.invokeMethod('getSpeechRateValidRange')
+            as Map<dynamic, dynamic>;
     final min = double.parse(validRange['min'].toString());
     final normal = double.parse(validRange['normal'].toString());
     final max = double.parse(validRange['max'].toString());
     final platformStr = validRange['platform'].toString();
-    final platform =
-        TextToSpeechPlatform.values.firstWhere((e) => e.name == platformStr);
+    final platform = TextToSpeechPlatform.values.firstWhere(
+      (e) => e.name == platformStr,
+    );
 
     return SpeechRateValidRange(min, normal, max, platform);
   }
